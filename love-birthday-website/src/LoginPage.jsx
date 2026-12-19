@@ -150,7 +150,6 @@ export function RegisterPage({ loginShow, onRegisterSuccess }) {
       setError('Those two passwords don’t quite match. Try once more. ♡');
       return;
     }
-    console.log("clicked");
     setError('');
     if (onRegisterSuccess) {
       onRegisterSuccess({username,email,password});

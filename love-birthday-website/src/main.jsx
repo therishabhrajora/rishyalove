@@ -437,14 +437,11 @@ function App() {
   };
 
   const onRegisterSuccess = async (formdata) => {
-    console.log("formdata", formdata);
     const response = await registerUser(formdata);
-    console.log("Register", response);
     handleLoginSuccess(setLoginShow(true));
   }
   const onLoginSuccess = async (formdata) => {
     const response = await loginUser(formdata);
-    console.log("Login", response);
     handleLoginSuccess(response);
 
   }

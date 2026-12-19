@@ -1,6 +1,8 @@
 
 // const API_BASE_URL = "http://localhost:8080/api";
-const API_BASE_URL = import.meta.url.VITE_API_BASE_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+console.log(API_BASE_URL)
 
 function getHeaders(requiresAuth) {
   const headers = {
@@ -9,7 +11,6 @@ function getHeaders(requiresAuth) {
 
   if (requiresAuth) {
     const token = localStorage.getItem("accessToken");
-    console.log("token", token);
 
     if (!token) {
       throw new Error("Authentication required. Please login first.");
@@ -42,7 +43,6 @@ async function apiRequest(endpoint, options = {}, requiresAuth = false) {
 
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
-  console.log(config);
   if (!response.ok) {
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
@@ -133,7 +133,6 @@ export async function saveEntry(entry) {
 
 
 export async function toggleFavourites(id) {
-  console.log("id", id);
   return apiRequest(`/diary/${id}/favourite`, { method: "PATCH" }, true);
 }
 
