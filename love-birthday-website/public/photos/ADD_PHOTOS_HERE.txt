@@ -1,0 +1,2 @@
+Add your photos here as memory-1.jpg, memory-2.jpg, memory-3.jpg, and memory-4.jpg.
+Or edit the `photos` array in src/data.js to use your own filenames.

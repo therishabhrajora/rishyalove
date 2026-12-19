@@ -1,0 +1,358 @@
+.cover-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  padding: 24px 18px;
+  font-family: 'DM Sans', sans-serif;
+  color: #fff4f1;
+  background: radial-gradient(ellipse at 50% 15%, #562141 0%, #241027 48%, #140717 100%);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cover-ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cover-float-heart {
+  position: absolute;
+  bottom: -40px;
+  color: #f58da7;
+  opacity: 0;
+  text-shadow: 0 0 18px #ff7898;
+  animation: coverFloatUp linear infinite;
+}
+
+.cover-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(12px);
+}
+
+.cover-orb-one {
+  width: 380px;
+  height: 380px;
+  background: rgba(211, 79, 125, 0.14);
+  top: 8%;
+  left: -140px;
+  animation: coverOrbBreathe 9s ease-in-out infinite;
+}
+
+.cover-orb-two {
+  width: 320px;
+  height: 320px;
+  background: rgba(125, 74, 155, 0.16);
+  right: -110px;
+  bottom: 8%;
+  animation: coverOrbBreathe 11s ease-in-out infinite reverse;
+}
+
+.cover-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 163, 189, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.cover-orbit::before {
+  content: '✦';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #ffc5d4;
+  text-shadow: 0 0 12px #ff85a6;
+}
+
+.cover-orbit-inner {
+  width: min(78vw, 660px);
+  height: min(78vw, 660px);
+  animation: coverOrbitSpin 45s linear infinite;
+}
+
+.cover-orbit-outer {
+  width: min(94vw, 840px);
+  height: min(94vw, 840px);
+  border-style: dashed;
+  opacity: 0.45;
+  animation: coverOrbitSpin 80s linear infinite reverse;
+}
+
+.cover-orbit-outer::before {
+  content: '♡';
+  color: #ffe3b8;
+}
+
+.cover-card {
+  position: relative;
+  z-index: 2;
+  width: min(640px, 100%);
+  padding: 46px 32px;
+  text-align: center;
+  border-radius: 26px;
+  border: 1px solid rgba(241, 163, 181, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 192, 208, 0.06);
+  animation: coverCardEnter 0.9s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+.cover-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  color: #f5a8bb;
+  font-weight: 600;
+}
+
+.cover-eyebrow span {
+  width: 24px;
+  height: 1px;
+  background: #c86c8b;
+}
+
+.cover-heart-emblem {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  margin: 26px auto 18px;
+  color: #f18da6;
+  filter: drop-shadow(0 0 26px #d84c7b);
+  animation: coverHeartbeat 2.2s ease-in-out infinite;
+}
+
+.cover-spark {
+  position: absolute;
+  top: -8px;
+  right: -14px;
+  font-size: 18px;
+  color: #ffe3b8;
+  animation: coverTwinkle 1.8s infinite;
+}
+
+.cover-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(245, 168, 187, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #f4bfd0;
+}
+
+.cover-card h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 8vw, 82px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -1.5px;
+  margin: 0;
+  color: #fff4f0;
+}
+
+.cover-card h1 em {
+  font-style: italic;
+  background: linear-gradient(120deg, #ff9db2 20%, #ffe3ec 50%, #f582a0 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: coverShimmer 5s linear infinite;
+}
+
+.cover-name {
+  display: inline-block;
+  margin-top: 6px;
+  color: #ffdce5;
+}
+
+.cover-copy {
+  max-width: 470px;
+  margin: 22px auto 30px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #d6bac8;
+}
+
+.cover-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.cover-time-box {
+  padding: 16px 8px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(242, 178, 197, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(10, 3, 12, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.cover-time-box:hover {
+  transform: translateY(-4px);
+  border-color: #ff9db2;
+}
+
+.cover-time-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 500;
+  line-height: 1;
+  color: #fff0f2;
+}
+
+.cover-time-box span {
+  display: block;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #cba9bb;
+}
+
+.cover-status-line {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  color: #b794a7;
+}
+
+.cover-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(245, 168, 187, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5c1cf;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.cover-preview-btn:hover {
+  background: rgba(214, 107, 141, 0.22);
+  border-color: #ff9db2;
+  transform: translateY(-2px);
+}
+
+@keyframes coverCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes coverHeartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.14);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes coverTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(18deg);
+  }
+}
+
+@keyframes coverFloatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coverOrbBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes coverOrbitSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes coverShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@media (max-width: 650px) {
+  .cover-card {
+    padding: 36px 20px;
+  }
+  .cover-eyebrow span {
+    display: none;
+  }
+  .cover-countdown {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,2 @@
+Record a short voice message and save it as voice-message.mp3 in this folder.
+The website plays it from /audio/voice-message.mp3.
