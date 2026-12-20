@@ -429,7 +429,7 @@ function App() {
     localStorage.setItem("accessToken", authResponse.accessToken);
     setUnlocked(true);
     setAuthenticated(true);
-    window.reload();
+    
   };
 
   const handleRegisterSuccess = (authResponse) => {
