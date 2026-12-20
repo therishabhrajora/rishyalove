@@ -4,7 +4,7 @@ import { getPhotos } from "./services/diaryApi";
 export const girlfriendName = 'My Love Butki';
 export const yourName = 'Your Rishabh';
 export const birthdayDate = 'A day made just for you';
-export const birthdayDateISO = '2026-12-20T05:40:00'; // Set her birthday: YYYY-MM-DDTHH:mm:ss
+export const birthdayDateISO = '2027-01-05T00:00:00'; // Set her birthday: YYYY-MM-DDTHH:mm:ss
 export const heroTagline = 'A little universe, made just for you.';
 
 // A simple front-end gate, not high-security authentication.
