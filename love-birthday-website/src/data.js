@@ -4,7 +4,7 @@ import { getPhotos } from "./services/diaryApi";
 export const girlfriendName = 'My Love Butki';
 export const yourName = 'Your Rishabh';
 export const birthdayDate = 'A day made just for you';
-export const birthdayDateISO = '2027-01-05T00:00:00'; // Set her birthday: YYYY-MM-DDTHH:mm:ss
+export const birthdayDateISO = '2027-12-26T00:00:00'; // Set her birthday: YYYY-MM-DDTHH:mm:ss
 export const heroTagline = 'A little universe, made just for you.';
 
 // A simple front-end gate, not high-security authentication.
@@ -245,7 +245,6 @@ export const loveDates = [
   { date: '25 June', title: 'A little extra love', note: 'A reminder that you are adored. And accept that spend your entire life with me' },
   { date: '24 Nov ', title: 'My birthday', note: 'The universe choose me for you.' },
   { date: '05 Jan ', title: 'Your birthday, The world got luckier', note: 'The day someone wonderful came into this world.' }
-
 ];
 
 export const promises = ['I will keep listening, even when the conversation is difficult.', 'I will celebrate your wins as if they were my own.', 'I will respect your dreams, space and individuality.', 'I will keep finding little ways to make you smile.', 'I will choose honesty, patience and kindness.', 'I will never stop learning how to love you better.'];
