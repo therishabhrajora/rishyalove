@@ -35,16 +35,28 @@ function AuthBackdrop() {
   );
 }
 
+import { useState } from 'react';
+import {
+  Mail,
+  LockKeyhole,
+  UnlockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Loader2,
+} from 'lucide-react';
+import { AuthBackdrop } from './AuthBackdrop'; // Adjust import path if needed
+
 export function LoginPage({ loginShow, onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-
-  const [loading, setLoading] = useState(false); // Recommended to prevent double clicks
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     if (!email.trim() || !password.trim()) {
       setError('Please fill in both your email and secret password. ♡');
@@ -59,13 +71,11 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
         await onLoginSuccess({ email: email.trim(), password });
       }
     } catch (err) {
-      // Displays the error message thrown from apiRequest / backend ErrorResponse
       setError(err.message || 'Invalid email or password. ♡');
     } finally {
       setLoading(false);
     }
   };
-
 
   return (
     <div className="auth-screen">
@@ -92,10 +102,12 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
               type="email"
               aria-label="Email address"
               placeholder="Your email address"
+              autoComplete="email"
               value={email}
+              disabled={loading}
               onChange={(e) => {
                 setEmail(e.target.value);
-                setError('');
+                if (error) setError('');
               }}
               required
             />
@@ -107,33 +119,52 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
               type={showPassword ? 'text' : 'password'}
               aria-label="Password"
               placeholder="Your secret password"
+              autoComplete="current-password"
               value={password}
+              disabled={loading}
               onChange={(e) => {
                 setPassword(e.target.value);
-                setError('');
+                if (error) setError('');
               }}
               required
             />
             <button
               type="button"
               className="auth-eye-btn"
-              onClick={() => setShowPassword(!showPassword)}
+              disabled={loading}
+              onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
 
-          {error && <p className="auth-error">{error}</p>}
+          {error && (
+            <p className="auth-error" role="alert">
+              {error}
+            </p>
+          )}
 
-          <button className="auth-primary-btn" type="submit">
-            Enter our little universe <UnlockKeyhole size={16} />
+          <button className="auth-primary-btn" type="submit" disabled={loading}>
+            {loading ? (
+              <>
+                Opening our world... <Loader2 size={16} className="spin" />
+              </>
+            ) : (
+              <>
+                Enter our little universe <UnlockKeyhole size={16} />
+              </>
+            )}
           </button>
         </form>
 
         <div className="auth-switch">
           <span>New to our little corner?</span>
-          <button type="button" onClick={() => loginShow(false)}>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => loginShow(false)}
+          >
             Create your account <ArrowRight size={14} />
           </button>
         </div>
@@ -144,6 +175,19 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
   );
 }
 
+
+import { useState } from 'react';
+import {
+  Heart,
+  User,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  Sparkles,
+  ArrowRight,
+} from 'lucide-react';
+
 export function RegisterPage({ loginShow, onRegisterSuccess }) {
   const [username, setUserName] = useState('');
   const [email, setEmail] = useState('');
@@ -151,10 +195,16 @@ export function RegisterPage({ loginShow, onRegisterSuccess }) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    if (!username.trim()) {
+      setError('Please enter your name or nickname. ♡');
+      return;
+    }
 
     if (password.length < 6) {
       setError('Please choose a password with at least 6 characters. ♡');
@@ -167,15 +217,20 @@ export function RegisterPage({ loginShow, onRegisterSuccess }) {
     }
 
     try {
+      setLoading(true);
       if (onRegisterSuccess) {
-        await onRegisterSuccess({ username, email, password });
+        await onRegisterSuccess({
+          username: username.trim(),
+          email: email.trim(),
+          password,
+        });
       }
     } catch (err) {
-      // Displays the backend ErrorResponse message
-      setError(err.message || 'Registration failed. Please try again. ♡');
+      setError(err?.message || 'Registration failed. Please try again. ♡');
+    } finally {
+      setLoading(false);
     }
   };
-
 
   return (
     <div className="auth-screen">
@@ -264,16 +319,21 @@ export function RegisterPage({ loginShow, onRegisterSuccess }) {
             />
           </div>
 
-          {error && <p className="auth-error">{error}</p>}
+          {error && (
+            <p className="auth-error" role="alert">
+              {error}
+            </p>
+          )}
 
-          <button className="auth-primary-btn" type="submit">
-            Begin our story  <Heart size={16} fill="currentColor" />
+          <button className="auth-primary-btn" type="submit" disabled={loading}>
+            {loading ? 'Creating your space...' : 'Begin our story'}{' '}
+            <Heart size={16} fill="currentColor" />
           </button>
         </form>
 
         <div className="auth-switch">
           <span>Already have your key?</span>
-          <button type="button" onClick={loginShow}>
+          <button type="button" onClick={() => loginShow(true)}>
             Sign in here <ArrowRight size={14} />
           </button>
         </div>
@@ -283,6 +343,7 @@ export function RegisterPage({ loginShow, onRegisterSuccess }) {
     </div>
   );
 }
+
 
 /* Optional combined wrapper so you can switch between Login & Register immediately */
 export default function AuthSwitcher({ onAuthenticated }) {
