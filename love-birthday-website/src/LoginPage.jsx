@@ -8,7 +8,22 @@ import {
   Eye,
   EyeOff,
   Sparkles,
+  Heart,
+  User,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  Sparkles,
   ArrowRight,
+  ArrowRight,
+  Mail,
+  LockKeyhole,
+  UnlockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Loader2,
 } from 'lucide-react';
 import './Auth.css';
 
