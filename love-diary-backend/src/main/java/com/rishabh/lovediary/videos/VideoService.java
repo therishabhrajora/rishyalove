@@ -12,7 +12,9 @@ public class VideoService {
 
     private final VideoRepository videoRepository;
     public List<VideoEntity> getAllVideos() {
-      return  videoRepository.findAll();
+       List<VideoEntity> all = videoRepository.findAll();
+       
+       return  all;
     }
 
 

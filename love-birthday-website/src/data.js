@@ -1,4 +1,4 @@
-import { getPhotos, getVideos } from "./services/diaryApi";
+import { getPhotos, videoFromApi, } from "./services/diaryApi";
 
 // 💗 Edit this file to personalize the whole website. No database is used.
 export const girlfriendName = 'My Love Butki';
@@ -31,19 +31,48 @@ export const photosArr = async () => {
   return formatted;
 };
 
-export const videos=[];
-export const videosArr=async()=>{
-  const response= await getVideos();
-  const formatted = (Array.isArray(response) ? response : []).map(
-    ({ id, src, caption }) => ({
+export const videos = [];
+
+export const videosArr = async () => {
+  const response = await videoFromApi();
+
+  // Handle both a list of videos or a single video object
+  const list = Array.isArray(response)
+    ? response
+    : response && typeof response === 'object'
+      ? [response]
+      : [];
+
+  const formatted = list.map(
+    ({
       id,
       src,
-      caption,
+      poster,
+      coverPhoto, // Fallback if an older field name is returned
+      title,
+      subtitle,
+      dateLabel,
+      note,
+      caption, // Fallback if an older field name is returned
+      isPortrait,
+    }) => ({
+      id,
+      src,
+      poster: poster || coverPhoto || '',
+      title: title || 'A little reel of my favorite us.',
+      subtitle:
+        subtitle ||
+        'Press play, turn your sound up, and relive the moments words can never quite capture.',
+      dateLabel: dateLabel || 'OUR SPECIAL REEL',
+      note: note || caption || 'Every second with you feels like my favorite scene.',
+      isPortrait: Boolean(isPortrait),
     })
   );
-   videos.splice(0, videos.length, ...formatted);
+
+  videos.splice(0, videos.length, ...formatted);
   return formatted;
-}
+};
+
 
 
 

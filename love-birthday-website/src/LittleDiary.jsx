@@ -52,7 +52,6 @@ export default function LittleDiary() {
   const [form, setForm] = useState(emptyForm);
 
   async function loadEntries() {
-    console.log("entryies")
     try {
       setEntries(await getEntries());
     } catch {
@@ -124,7 +123,6 @@ export default function LittleDiary() {
 
 
   async function toggleFavourite(entry) {
-    console.log(entry);
     try {
       await toggleFavourites(entry.id);
 
@@ -219,7 +217,6 @@ export default function LittleDiary() {
 
     const matchesMood =
       filterMood === "All" || entry.mood === filterMood;
-    console.log(filterMood);
 
     return matchesSearch && matchesMood;
   });
@@ -450,7 +447,6 @@ export default function LittleDiary() {
 
             <label>How are you feeling?</label>
             <div className="mood-selector">
-              {console.log(form.mood)}
               {moods.map(mood => (
                 <button
                   type="button"

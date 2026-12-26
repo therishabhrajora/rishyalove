@@ -41,12 +41,13 @@ import {
   voiceMessagePath,
   puzzlePhotoPath,
   photosArr,
-  videosArr
+  videosArr,
+  videos
 } from './data';
 import './style.css';
 import LittleDiary from './LittleDiary';
 import { LoginPage, RegisterPage } from './LoginPage';
-import { loginUser, registerUser } from './services/diaryApi';
+import { loginUser, registerUser, videoFromApi } from './services/diaryApi';
 import { sounds } from './soundEffect';
 import LoveCarousel from './LoveCarousel';
 import ComingSoonCover from './ComingSoonCover';
@@ -363,6 +364,7 @@ function App() {
     document.title = `For ${girlfriendName} ♡`;
 
     photosArr();
+    videosArr();
     if (!unlocked || !authenticated) return;
 
     const timer = setTimeout(async () => {
@@ -630,12 +632,7 @@ function App() {
 
 
 
-            <LoveVideoSection
-              src={videosArr}
-              poster="/images/video-cover.jpg"
-              dateLabel="OUR FAVORITE DAY"
-              note="Every second with you feels like my favorite scene."
-            />
+            <LoveVideoSection video={videos} />
 
 
 

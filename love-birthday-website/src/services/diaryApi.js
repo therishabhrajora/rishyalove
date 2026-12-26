@@ -1,8 +1,7 @@
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+const API_BASE_URL =import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+// const API_BASE_URL = 'http://localhost:8080/api';
 
-console.log(API_BASE_URL)
 
 function getHeaders(requiresAuth) {
   const headers = {
@@ -152,6 +151,6 @@ export async function getPhotos() {
   return apiRequest(`/photos`, {}, true);
 }
 
-export async function getVideos() {
-  return apiRequest("/videos",{},true);
+export async function videoFromApi() {
+  return apiRequest(`/videos/all`, {}, true);
 }
