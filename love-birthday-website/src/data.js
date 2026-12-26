@@ -1,5 +1,5 @@
 import { getPhotos, videoFromApi, } from "./services/diaryApi";
-const surprisePassword = import.meta.env.VITE_SUPRISEPASSWORD;
+// const surprisePassword = import.meta.env.VITE_SUPRISEPASSWORD;
 
 // 💗 Edit this file to personalize the whole website. No database is used.
 export const girlfriendName = 'My Love Butki';
@@ -10,7 +10,8 @@ export const heroTagline = 'A little universe, made just for you.';
 
 // A simple front-end gate, not high-security authentication.
 export const enablePasswordGate = true;
-export const surprisePassword = surprisePassword; // Change this to a private word only she knows.
+// export const surprisePassword = surprisePassword; // Change this to a private word only she knows.
+export const surprisePassword = '0524'; // Change this to a private word only she knows.
 
 // Add your own song at public/music/our-song.mp3, then keep this path or change it.
 export const musicPath = '/music/Ed Sheeran - Perfect (Lyrics)(MP3_160K).mp3';

@@ -468,6 +468,17 @@ function App() {
     // remove any saved auth/session key you use
   };
 
+
+
+
+
+
+
+
+
+
+
+
   return <>
     {
 
@@ -485,6 +496,7 @@ function App() {
             loginShow={setLoginShow}
           />
         )
+        
       ) : !birthdayArrived ? (
         <ComingSoonCover
           allowPreview={true} // Set to false when you send her the final link
