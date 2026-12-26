@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -16,18 +16,23 @@ export default function LoveCarousel({ photos = [] }) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const sectionRef = useRef(null);
 
   const total = photos.length;
 
-  const goTo = (index) => {
-    if (!total) return;
-    const next = (index + total) % total;
-    setActiveIndex(next);
-    sounds?.playChime?.(620 + (next % 5) * 40);
-  };
+  const goTo = useCallback(
+    (index) => {
+      if (!total) return;
+      const next = (index + total) % total;
+      setActiveIndex(next);
+      sounds?.playChime?.(620 + (next % 5) * 40);
+    },
+    [total]
+  );
 
-  const prevSlide = () => goTo(activeIndex - 1);
-  const nextSlide = () => goTo(activeIndex + 1);
+  const prevSlide = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+  const nextSlide = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
 
   // Smooth auto-play (pauses automatically when hovered)
   useEffect(() => {
@@ -38,25 +43,32 @@ export default function LoveCarousel({ photos = [] }) {
     return () => clearInterval(timer);
   }, [isPlaying, isHovered, total]);
 
-  // Keyboard arrow support
+  // Keyboard arrow support when gallery is visible in viewport
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const rect = sectionRef.current?.getBoundingClientRect();
+      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) return;
+
       if (e.key === 'ArrowLeft') prevSlide();
       if (e.key === 'ArrowRight') nextSlide();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, [prevSlide, nextSlide]);
 
-  // Mobile swipe support
+  // Mobile swipe support (ignores vertical scroll gestures)
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e) => {
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 45) {
-      if (diff > 0) nextSlide();
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    const diffY = touchStartY.current - e.changedTouches[0].clientY;
+
+    if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) nextSlide();
       else prevSlide();
     }
   };
@@ -64,7 +76,7 @@ export default function LoveCarousel({ photos = [] }) {
   if (!total) return null;
 
   return (
-    <section className="love-carousel-section section" id="gallery">
+    <section ref={sectionRef} className="love-carousel-section section" id="gallery">
       <div className="section-kicker">✧ CHAPTERS CAUGHT IN TIME ✧</div>
       <h2>
         Frames that still <em>make my heart skip.</em>
@@ -85,7 +97,6 @@ export default function LoveCarousel({ photos = [] }) {
 
         <div className="carousel-track">
           {photos.map((photo, index) => {
-            // Calculate shortest circular offset (-2, -1, 0, +1, +2)
             let offset = index - activeIndex;
             if (offset > total / 2) offset -= total;
             if (offset < -total / 2) offset += total;
@@ -146,7 +157,6 @@ export default function LoveCarousel({ photos = [] }) {
         </div>
       </div>
 
-      {/* Perfectionist Controls & Progress Dots */}
       <div className="carousel-controls-bar">
         <button
           type="button"
