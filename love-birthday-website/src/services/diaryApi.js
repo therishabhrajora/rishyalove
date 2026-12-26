@@ -1,5 +1,5 @@
 
-const API_BASE_URL =import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
 // const API_BASE_URL = 'http://localhost:8080/api';
 
 
@@ -23,7 +23,6 @@ function getHeaders(requiresAuth) {
 
 async function apiRequest(endpoint, options = {}, requiresAuth = false) {
   const config = {
-    // 1. If options.method is missing (like with {}), it defaults to "GET"
     method: options.method || "GET",
     headers: {
       "Content-Type": "application/json",
@@ -34,22 +33,49 @@ async function apiRequest(endpoint, options = {}, requiresAuth = false) {
 
   if (requiresAuth) {
     const token = localStorage.getItem("accessToken");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    if (!token) {
+      throw new Error("Authentication required. Please log in first.");
     }
+    config.headers.Authorization = `Bearer ${token}`;
   }
-
-
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
-  if (!response.ok) {
-    throw new Error(`HTTP error! Status: ${response.status}`);
+
+  // Read and parse the response body for both success and error states
+  const text = await response.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null;
   }
 
-  // Handle empty responses (like 204 No Content on DELETE) safely
-  const text = await response.text();
-  return text ? JSON.parse(text) : null;
+  if (!response.ok) {
+    // Extract the first field validation error if your API returns a validation map
+    if (data?.validationErrors && typeof data.validationErrors === "object") {
+      const firstFieldMessage = Object.values(data.validationErrors)[0];
+      const validationError = new Error(
+        firstFieldMessage || data.message || "Validation failed"
+      );
+      validationError.status = response.status;
+      validationError.validationErrors = data.validationErrors;
+      throw validationError;
+    }
+
+    // Extract standard backend error message fields
+    const errorMessage =
+      data?.message ||
+      data?.error ||
+      `Request failed with status ${response.status}`;
+
+    const error = new Error(errorMessage);
+    error.status = response.status;
+    throw error;
+  }
+
+  return data;
 }
+
 
 
 export async function registerUser(formdata) {
