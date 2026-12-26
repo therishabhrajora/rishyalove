@@ -1,13 +1,13 @@
 .love-carousel-section {
   --card-w: clamp(250px, 30vw, 340px);
   --photo-h: clamp(230px, 28vw, 310px);
-  --stage-h: clamp(390px, 46vw, 490px);
+  --stage-h: clamp(400px, 46vw, 490px);
   --spread: clamp(135px, 21vw, 250px);
 
   position: relative;
   padding: 110px 16px 125px;
   background: radial-gradient(ellipse at 50% 48%, rgba(92, 31, 63, 0.34), transparent 68%);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .love-carousel-section .section-kicker {
@@ -32,22 +32,22 @@
   animation: textShimmer 5.5s linear infinite;
 }
 
-/* Stage & 3D Coverflow Track */
+/* Stage & Track (Mobile-safe without preserve-3d clipping) */
 .carousel-stage {
   position: relative;
   width: 100%;
   max-width: 1120px;
   height: var(--stage-h);
   margin: 48px auto 24px;
-  display: grid;
-  place-items: center;
-  perspective: 1200px;
   touch-action: pan-y;
   user-select: none;
 }
 
 .carousel-ambient-glow {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: min(440px, 80vw);
   height: min(440px, 80vw);
   border-radius: 50%;
@@ -60,53 +60,47 @@
   position: relative;
   width: 100%;
   height: 100%;
-  display: grid;
-  place-items: center;
-  transform-style: preserve-3d;
 }
 
 /* Polaroid Card */
 .carousel-card {
   position: absolute;
+  top: 50%;
+  left: 50%;
   width: var(--card-w);
   cursor: pointer;
   transform:
-    translate3d(calc(var(--offset) * var(--spread)), calc(var(--abs-offset) * 14px), calc(var(--abs-offset) * -90px))
+    translate(
+      calc(-50% + (var(--offset) * var(--spread))),
+      calc(-50% + (var(--abs-offset) * 14px))
+    )
     rotate(calc(var(--offset) * 5.5deg))
     scale(calc(1 - var(--abs-offset) * 0.13));
   opacity: calc(1 - var(--abs-offset) * 0.28);
-  filter: blur(calc(var(--abs-offset) * 0.6px));
   transition:
     transform 0.65s cubic-bezier(0.22, 0.9, 0.3, 1),
-    opacity 0.55s ease,
-    filter 0.55s ease;
+    opacity 0.55s ease;
   will-change: transform, opacity;
 }
 
 .carousel-card.is-center {
   cursor: default;
-  filter: none;
 }
 
 .polaroid-inner {
   padding: 14px 14px 18px;
   border-radius: 16px;
-  background: linear-gradient(160deg, rgba(255, 244, 240, 0.11), rgba(255, 244, 240, 0.04));
-  border: 1px solid rgba(255, 175, 198, 0.26);
-  backdrop-filter: blur(12px);
+  background: rgba(45, 17, 42, 0.88);
+  border: 1px solid rgba(255, 175, 198, 0.28);
   box-shadow: 0 22px 55px rgba(8, 2, 10, 0.62);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .carousel-card.is-center .polaroid-inner {
-  border-color: rgba(255, 168, 192, 0.58);
+  border-color: rgba(255, 168, 192, 0.6);
   box-shadow:
     0 28px 68px rgba(8, 2, 10, 0.72),
-    0 0 34px rgba(233, 120, 145, 0.24);
-}
-
-.carousel-card:not(.is-center):hover .polaroid-inner {
-  border-color: rgba(255, 175, 198, 0.45);
+    0 0 34px rgba(233, 120, 145, 0.26);
 }
 
 .polaroid-frame {
@@ -180,9 +174,8 @@
   font-weight: 600;
   letter-spacing: 1px;
   color: #ffe3ec;
-  background: rgba(34, 11, 30, 0.72);
+  background: rgba(34, 11, 30, 0.78);
   border: 1px solid rgba(255, 175, 198, 0.35);
-  backdrop-filter: blur(6px);
 }
 
 .polaroid-footer {
@@ -226,7 +219,7 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
 .carousel-nav-btn:hover {
@@ -234,11 +227,6 @@
   border-color: #ff9db2;
   color: #fff4f1;
   transform: scale(1.08);
-  box-shadow: 0 0 18px rgba(233, 120, 145, 0.45);
-}
-
-.carousel-nav-btn:active {
-  transform: scale(0.95);
 }
 
 .carousel-dots {
@@ -257,7 +245,7 @@
   border-radius: 99px;
   border: 0;
   background: rgba(245, 168, 187, 0.3);
-  transition: width 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  transition: width 0.35s ease, background 0.35s ease;
 }
 
 .carousel-dot.active {
@@ -296,15 +284,9 @@
   color: #f4b7c7;
   font-size: 10px;
   letter-spacing: 0.8px;
-  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
-.carousel-autoplay-pill:hover {
-  background: rgba(214, 107, 141, 0.18);
-  border-color: #ff9db2;
-}
-
-/* Tablet Breakpoint */
+/* Tablet */
 @media (max-width: 900px) {
   .love-carousel-section {
     --card-w: clamp(240px, 44vw, 310px);
@@ -315,13 +297,13 @@
   }
 }
 
-/* Mobile Breakpoint */
+/* Mobile */
 @media (max-width: 640px) {
   .love-carousel-section {
-    --card-w: min(76vw, 290px);
-    --photo-h: min(68vw, 255px);
+    --card-w: min(74vw, 285px);
+    --photo-h: min(66vw, 250px);
     --stage-h: 375px;
-    --spread: 22vw;
+    --spread: 20vw;
     padding: 76px 12px 90px;
   }
 
@@ -331,12 +313,14 @@
 
   .carousel-card {
     transform:
-      translate3d(calc(var(--offset) * var(--spread)), calc(var(--abs-offset) * 10px), calc(var(--abs-offset) * -80px))
+      translate(
+        calc(-50% + (var(--offset) * var(--spread))),
+        calc(-50% + (var(--abs-offset) * 10px))
+      )
       rotate(calc(var(--offset) * 4deg))
       scale(calc(1 - var(--abs-offset) * 0.16));
   }
 
-  /* Hide far-outer cards on narrow screens to keep layout clean */
   .carousel-card[style*='--abs-offset: 2'] {
     opacity: 0;
     pointer-events: none;
@@ -362,11 +346,11 @@
   }
 }
 
-/* Extra-Small Screens (320px - 380px) */
+/* Extra-Small Screens */
 @media (max-width: 380px) {
   .love-carousel-section {
-    --card-w: 82vw;
-    --photo-h: 70vw;
+    --card-w: 80vw;
+    --photo-h: 68vw;
     --stage-h: 350px;
     --spread: 14vw;
   }
