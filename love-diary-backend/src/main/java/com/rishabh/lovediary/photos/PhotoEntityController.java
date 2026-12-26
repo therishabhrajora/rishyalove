@@ -1,4 +1,4 @@
-package com.rishabh.lovediary.diary;
+package com.rishabh.lovediary.photos;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;

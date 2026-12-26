@@ -1,4 +1,4 @@
-import { getPhotos } from "./services/diaryApi";
+import { getPhotos, getVideos } from "./services/diaryApi";
 
 // 💗 Edit this file to personalize the whole website. No database is used.
 export const girlfriendName = 'My Love Butki';
@@ -31,7 +31,20 @@ export const photosArr = async () => {
   return formatted;
 };
 
-console.log(photos);
+export const videos=[];
+export const videosArr=async()=>{
+  const response= await getVideos();
+  const formatted = (Array.isArray(response) ? response : []).map(
+    ({ id, src, caption }) => ({
+      id,
+      src,
+      caption,
+    })
+  );
+   videos.splice(0, videos.length, ...formatted);
+  return formatted;
+}
+
 
 
 export const photo = [

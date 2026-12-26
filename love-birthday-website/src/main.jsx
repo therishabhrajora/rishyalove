@@ -40,7 +40,8 @@ import {
   promises,
   voiceMessagePath,
   puzzlePhotoPath,
-  photosArr
+  photosArr,
+  videosArr
 } from './data';
 import './style.css';
 import LittleDiary from './LittleDiary';
@@ -49,6 +50,7 @@ import { loginUser, registerUser } from './services/diaryApi';
 import { sounds } from './soundEffect';
 import LoveCarousel from './LoveCarousel';
 import ComingSoonCover from './ComingSoonCover';
+import LoveVideoSection from './LoveVideoSection';
 
 function FloatingHearts() {
   return (
@@ -429,7 +431,7 @@ function App() {
     localStorage.setItem("accessToken", authResponse.accessToken);
     setUnlocked(true);
     setAuthenticated(true);
-    
+
   };
 
   const handleRegisterSuccess = (authResponse) => {
@@ -625,6 +627,16 @@ function App() {
             </section>
 
             <LoveCarousel photos={photos} />
+
+
+
+            <LoveVideoSection
+              src={videosArr}
+              poster="/images/video-cover.jpg"
+              dateLabel="OUR FAVORITE DAY"
+              note="Every second with you feels like my favorite scene."
+            />
+
 
 
 

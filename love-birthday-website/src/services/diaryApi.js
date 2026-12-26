@@ -151,3 +151,7 @@ export async function getByMood(mood) {
 export async function getPhotos() {
   return apiRequest(`/photos`, {}, true);
 }
+
+export async function getVideos() {
+  return apiRequest("/videos",{},true);
+}

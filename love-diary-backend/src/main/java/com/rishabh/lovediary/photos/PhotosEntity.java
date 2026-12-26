@@ -1,4 +1,4 @@
-package com.rishabh.lovediary.diary;
+package com.rishabh.lovediary.photos;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
