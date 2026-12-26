@@ -41,19 +41,31 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const [loading, setLoading] = useState(false); // Recommended to prevent double clicks
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!email.trim() || !password.trim()) {
       setError('Please fill in both your email and secret password. ♡');
       return;
     }
+
     setError('');
-    if (onLoginSuccess) {
-      
-      onLoginSuccess({ email,password });
+    setLoading(true);
+
+    try {
+      if (onLoginSuccess) {
+        await onLoginSuccess({ email: email.trim(), password });
+      }
+    } catch (err) {
+      // Displays the error message thrown from apiRequest / backend ErrorResponse
+      setError(err.message || 'Invalid email or password. ♡');
+    } finally {
+      setLoading(false);
     }
-      
   };
+
 
   return (
     <div className="auth-screen">
@@ -121,7 +133,7 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
 
         <div className="auth-switch">
           <span>New to our little corner?</span>
-          <button type="button" onClick={()=>loginShow(false)}>
+          <button type="button" onClick={() => loginShow(false)}>
             Create your account <ArrowRight size={14} />
           </button>
         </div>
@@ -133,29 +145,37 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
 }
 
 export function RegisterPage({ loginShow, onRegisterSuccess }) {
-  const [username, setUserName] = useState('rishabhrajora20@gmail.com');
-  const [email, setEmail] = useState('rishabhrajora20@gmail.com');
-  const [password, setPassword] = useState('12345678');
-  const [confirmPassword, setConfirmPassword] = useState('12345678');
+  const [username, setUserName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+
     if (password.length < 6) {
       setError('Please choose a password with at least 6 characters. ♡');
       return;
     }
+
     if (password !== confirmPassword) {
       setError('Those two passwords don’t quite match. Try once more. ♡');
       return;
     }
-    setError('');
-    if (onRegisterSuccess) {
-      onRegisterSuccess({username,email,password});
-    }
 
+    try {
+      if (onRegisterSuccess) {
+        await onRegisterSuccess({ username, email, password });
+      }
+    } catch (err) {
+      // Displays the backend ErrorResponse message
+      setError(err.message || 'Registration failed. Please try again. ♡');
+    }
   };
+
 
   return (
     <div className="auth-screen">
