@@ -1,23 +1,13 @@
 import React, { useState } from 'react';
 import {
-  Heart,
-  LockKeyhole,
-  UnlockKeyhole,
+
   Mail,
-  User,
-  Eye,
-  EyeOff,
-  Sparkles,
+
   Heart,
   User,
-  Mail,
-  LockKeyhole,
-  Eye,
-  EyeOff,
+
   Sparkles,
-  ArrowRight,
-  ArrowRight,
-  Mail,
+  
   LockKeyhole,
   UnlockKeyhole,
   Eye,
