@@ -35,17 +35,6 @@ function AuthBackdrop() {
   );
 }
 
-import { useState } from 'react';
-import {
-  Mail,
-  LockKeyhole,
-  UnlockKeyhole,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  Loader2,
-} from 'lucide-react';
-import { AuthBackdrop } from './AuthBackdrop'; // Adjust import path if needed
 
 export function LoginPage({ loginShow, onLoginSuccess }) {
   const [email, setEmail] = useState('');
