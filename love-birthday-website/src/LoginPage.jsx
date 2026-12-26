@@ -176,18 +176,6 @@ export function LoginPage({ loginShow, onLoginSuccess }) {
 }
 
 
-import { useState } from 'react';
-import {
-  Heart,
-  User,
-  Mail,
-  LockKeyhole,
-  Eye,
-  EyeOff,
-  Sparkles,
-  ArrowRight,
-} from 'lucide-react';
-
 export function RegisterPage({ loginShow, onRegisterSuccess }) {
   const [username, setUserName] = useState('');
   const [email, setEmail] = useState('');
